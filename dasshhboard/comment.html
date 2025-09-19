@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Comment</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #0d6efd;
+      color: white;
+      height: 100vh;
+      padding: 20px 0;
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      width: 100%;
+      margin-bottom: 30px;
+      font-size: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      width: 100%;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: #0b5ed7;
+    }
+
+    .sidebar a.active {
+      background: #084298;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 220px;
+      padding: 40px;
+      width: 100%;
+    }
+
+    .main h1 {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 80px;
+      resize: vertical;
+    }
+
+    .btn {
+      background: #0d6efd;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      background: #0b5ed7;
+    }
+    main h1{
+    font-size: 2.5rem;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar with <a> links -->
+    <div class="sidebar">
+      <h2>Dashboard</h2>
+      <a href="index.html">Hero</a>
+      <a href="statss.html">Stats</a>
+      <a href="abouts.html">About Us</a>
+      <a href="how.html">How It Works</a>
+      <a href="doctor.html">Best Doctors</a>
+      <a href="what.html" class="active">What Clients Say</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <h1>Add New Comment</h1>
+      <form>
+        <label for="name">Name of Commenter</label>
+        <input type="text" id="name" placeholder="Enter Name of Commenter">
+
+        <label for="title">Comment Title</label>
+        <input type="text" id="title" placeholder="Enter Name of Comment Title">
+
+        <label for="desc">Comment Description</label>
+        <textarea id="desc" placeholder="Enter Name of Comment Description"></textarea>
+
+        <label for="rating">Rating (1-5 Stars)</label>
+        <input type="number" id="rating" min="1" max="5" placeholder="Enter Rating (1-5)">
+
+        <button type="submit" class="btn">Add New Comment</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modify Hero/Banner</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #fff;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      height: 100vh;
+      background-color: #0d6efd;
+      color: white;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #084298;
+    }
+    
+    /* Main Content */
+    .main {
+      margin-left: 200px;
+      padding: 30px;
+      width: 100%;
+    }
+
+
+    .form-section {
+      display: flex;
+      gap: 30px;
+    }
+
+    .form-left {
+      flex: 1;
+    }
+
+    .form-right {
+      flex: 1;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .form-group input[type="file"],
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      height: 100px;
+    }
+
+    .banner-preview {
+      border: 1px solid #000;
+      width: 250px;
+      height: auto;
+      display: block;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #084298;
+    }
+    .form-group img{
+      height: 250px;
+      width: 250px;
+    }
+       .main h1{
+      color: black;
+      font-size: 2.5rem;
+      width: 700px;
+      margin-bottom: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Dashboard</h2>
+      <a href="index.html" class="active">Hero</a>
+      <a href="statss.html">Stats</a>
+      <a href="abouts.html">About Us</a>
+      <a href="how.html">How It Works</a>
+      <a href="doctor.html">Best Doctors</a>
+      <a href="what.html">What Clients Say</a>
+    </div>
+
+
+    <div class="main">
+      <h1>Modify Hero/Banner Section</h1>
+      <div class="form-section">
+        
+      <div class="form-left">
+          <div class="form-group">
+            <label for="banner">Upload Banner Image</label>
+            <input type="file" id="banner" name="banner" accept="image/*">
+            <img id="preview" src="girl.png" alt="Preview">
+          </div>
+        </div>
+
+    
+        <div class="form-right">
+          <div class="form-group">
+            <label for="description">Banner Description</label>
+            <textarea id="description" name="description" placeholder="Enter description...">He preference connection astonished on of ye. Partiality on or continuing in particular principles as. Do believing oh disposing to supported allowance we.</textarea>
+          </div>
+          <button class="btn">Update</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bannerInput = document.getElementById('banner');
+    const previewImg = document.getElementById('preview');
+
+    bannerInput.addEventListener('change', function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>

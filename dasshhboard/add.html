@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Doctor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      height: 100vh;
+      background-color: #0d6efd;
+      color: white;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #084298;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 200px;
+      padding: 30px;
+      width: 100%;
+    }
+
+    .main h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      height: 80px;
+    }
+
+    .btn {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #084298;
+    }
+
+    /* Preview image */
+    .preview {
+      margin-top: 10px;
+      max-width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      display: none;
+    }
+    main h1{
+    font-size: 2.5rem;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Dashboard</h2>
+      <a href="index.html">Hero</a>
+      <a href="statss.html">Stats</a>
+      <a href="abouts.html">About Us</a>
+      <a href="how.html">How It Works</a>
+      <a href="doctor.html">Best Doctors</a>
+      <a href="what.html">What Clients Say</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <h1>Add New Doctor</h1>
+      <form>
+        <div class="form-group">
+          <label for="image">Doctor Image</label>
+          <input type="file" id="image" name="image" accept="image/*">
+          <img id="preview" class="preview" src="" alt="Doctor Preview">
+        </div>
+
+        <div class="form-group">
+          <label for="name">Doctor Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter Doctor Name">
+        </div>
+
+        <div class="form-group">
+          <label for="qualification">Qualification (e.g., Surgeon)</label>
+          <input type="text" id="qualification" name="qualification" placeholder="Enter Doctor Qualification">
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Rating (1-5 Stars)</label>
+          <input type="number" id="rating" name="rating" min="1" max="5" placeholder="Enter Rating (1-5)">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Short Description</label>
+          <textarea id="description" name="description" placeholder="Enter Short Description"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Add New Doctor</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const imageInput = document.getElementById('image');
+    const preview = document.getElementById('preview');
+
+    imageInput.addEventListener('change', function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>
